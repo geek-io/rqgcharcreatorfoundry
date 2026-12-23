@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      ZIP: rqgcharcreatorfoundry.zip
+      ASSET: rqgcharcreatorfoundry.zip
     steps:
       - uses: actions/checkout@v4
 
@@ -39,7 +39,7 @@ jobs:
       - name: Check the download URL matches the version
         if: steps.v.outputs.exists == 'false'
         run: |
-          want="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${{ steps.v.outputs.version }}/$ZIP"
+          want="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${{ steps.v.outputs.version }}/$ASSET"
           got=$(jq -r .download module.json)
           if [ "$got" != "$want" ]; then
             echo "module.json download is $got but should be $want"
@@ -48,7 +48,7 @@ jobs:
 
       - name: Build module zip
         if: steps.v.outputs.exists == 'false'
-        run: zip -r "$ZIP" module.json README.md LICENSE assets lang scripts styles templates
+        run: zip -r "$ASSET" module.json README.md LICENSE assets lang scripts styles templates
 
       - name: Release notes from the README changelog
         if: steps.v.outputs.exists == 'false'
@@ -72,5 +72,5 @@ jobs:
       - name: Create draft release
         if: steps.v.outputs.exists == 'false'
         run: |
-          gh release create "v${{ steps.v.outputs.version }}" "$ZIP" module.json --draft \
+          gh release create "v${{ steps.v.outputs.version }}" "$ASSET" module.json --draft \
             --target "$GITHUB_SHA" --title "v${{ steps.v.outputs.version }}" --notes-file notes.md
