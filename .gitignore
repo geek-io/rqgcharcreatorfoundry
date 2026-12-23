@@ -1,24 +1,16 @@
-# Compiled class file
-*.class
-
-# Log file
+# Dependencies and logs
+node_modules/
 *.log
 
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
-*.jar
-*.war
-*.nar
-*.ear
+# Packages and archives
 *.zip
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# Family History tables from the core rulebook (Chaosium's copyright): keep them on your own server only
+data/family-history.json
+tools/build_family_history.py

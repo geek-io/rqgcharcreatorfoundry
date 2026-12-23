@@ -1,0 +1,24 @@
+{
+  "id": "rqgcharcreatorfoundry",
+  "title": "RuneQuest: Glorantha Charactermancer",
+  "description": "Step-by-step adventurer creation for the RuneQuest: Roleplaying in Glorantha (rqg) system: homeland, Runes, characteristics, family history and passions, occupation, cult, skills, magic, equipment and the rest, with live budgets and rule checks, then one-click actor creation with every item taken from the RuneQuest: Glorantha Compendium.",
+  "version": "0.1.5",
+  "authors": [{ "name": "Geek IO Dev Team", "url": "https://patreon.com/geekioshow" }],
+  "url": "https://github.com/geek-io/rqgcharcreatorfoundry",
+  "manifest": "https://github.com/geek-io/rqgcharcreatorfoundry/releases/latest/download/module.json",
+  "download": "https://github.com/geek-io/rqgcharcreatorfoundry/releases/download/v0.1.5/rqgcharcreatorfoundry.zip",
+  "bugs": "https://github.com/geek-io/rqgcharcreatorfoundry/issues",
+  "changelog": "https://github.com/geek-io/rqgcharcreatorfoundry/blob/main/README.md",
+  "license": "LICENSE",
+  "readme": "README.md",
+  "compatibility": { "minimum": "14", "verified": "14.369", "maximum": "14" },
+  "relationships": {
+    "systems": [{ "id": "rqg", "type": "system", "compatibility": { "minimum": "6.0.0" } }],
+    "requires": [{ "id": "runequestcompendiumfoundry", "type": "module", "manifest": "https://github.com/geek-io/runequestcompendiumfoundry/releases/latest/download/module.json", "reason": "The skills, Runes, Passions, cults, spells, weapons, armor and gear the Charactermancer puts on adventurers." }]
+  },
+  "socket": true,
+  "esmodules": ["scripts/main.js"],
+  "styles": ["styles/charactermancer.css"],
+  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }],
+  "flags": { "hotReload": { "extensions": ["css", "hbs", "json"], "paths": ["styles", "templates", "lang"] } }
+}

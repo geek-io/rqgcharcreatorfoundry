@@ -1,0 +1,51 @@
+<div class="rqgcm-wrap">
+  <nav class="rqgcm-nav">
+    <div class="rqgcm-brand">
+      <img src="{{img}}" alt="">
+      <div><span class="rqgcm-brand-title">RuneQuest</span><span class="rqgcm-brand-sub">Charactermancer</span></div>
+    </div>
+    <ol>
+      {{#each steps}}
+      <li class="{{#if active}}active{{/if}}">
+        <a data-action="goStep" data-step="{{id}}">
+          <span class="num">{{n}}</span><i class="{{icon}}"></i><span class="label">{{label}}</span>
+          {{#if errs}}<span class="badge bad" data-tooltip="{{errs}} to fix">{{errs}}</span>{{/if}}
+          {{#if warns}}<span class="badge warn" data-tooltip="{{warns}} warnings">{{warns}}</span>{{/if}}
+        </a>
+      </li>
+      {{/each}}
+    </ol>
+    <button type="button" class="rqgcm-save{{#if dirty}} unsaved{{/if}}" data-action="saveToChat" data-tooltip="Post this build to chat. Anyone can open it from there; the GM can review it before creating the adventurer."><i class="fa-solid fa-floppy-disk"></i> Save to chat</button>
+    <p class="rqgcm-savestate">{{#if dirty}}<i class="fa-solid fa-circle-exclamation"></i> Unsaved changes{{else}}<i class="fa-solid fa-check"></i> Saved{{/if}}</p>
+    <button type="button" class="rqgcm-reset" data-action="resetBuild"><i class="fa-solid fa-rotate-left"></i> Start over</button>
+  </nav>
+
+  <main class="rqgcm-main">
+    <header class="rqgcm-head">
+      <h2>{{title}}</h2>
+      <span class="rqgcm-who">{{name}}</span>
+    </header>
+    {{#if noCompendium}}
+    <p class="rqgcm-banner bad"><i class="fa-solid fa-triangle-exclamation"></i> The <strong>RuneQuest: Glorantha Compendium</strong> module is not active. The Charactermancer still works, but the adventurer's items will be made from the rules data instead of copied from the compendium.</p>
+    {{/if}}
+    {{#if catalogLoading}}<p class="rqgcm-banner"><i class="fa-solid fa-spinner fa-spin"></i> Reading the RuneQuest Compendium…</p>{{/if}}
+    {{#if stepIssues.length}}
+    <ul class="rqgcm-issues">
+      {{#each stepIssues}}<li class="{{#if error}}bad{{else}}warn{{/if}}">{{#if error}}<i class="fa-solid fa-circle-xmark"></i>{{else}}<i class="fa-solid fa-circle-exclamation"></i>{{/if}} {{message}}</li>{{/each}}
+    </ul>
+    {{/if}}
+    <div class="rqgcm-body">{{{body}}}</div>
+  </main>
+
+  <aside class="rqgcm-side">{{{side}}}</aside>
+
+  <footer class="rqgcm-foot">
+    <button type="button" data-action="prevStep" {{#if isFirst}}disabled{{/if}}><i class="fa-solid fa-arrow-left"></i> {{#if prevLabel}}{{prevLabel}}{{else}}Back{{/if}}</button>
+    <span class="rqgcm-credit">Rules engine from the <a href="https://github.com/DesilatorRx/runequest-glorantha-character-creator" target="_blank">RuneQuest Glorantha Character Creator</a> (MIT)</span>
+    {{#if isLast}}
+    <button type="button" class="primary" data-action="createActor"><i class="fa-solid fa-user-check"></i> Create adventurer</button>
+    {{else}}
+    <button type="button" class="primary" data-action="nextStep">{{nextLabel}} <i class="fa-solid fa-arrow-right"></i></button>
+    {{/if}}
+  </footer>
+</div>
